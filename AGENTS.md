@@ -38,6 +38,13 @@ Frontend Rules
 - Use RxJS only when needed.
 - Keep UI components small.
 
+Database
+
+Local PostgreSQL:
+Host=localhost
+Port=5432
+Database=gitquest
+
 Git Rules
 
 - Commit after every completed feature.
