@@ -3,7 +3,7 @@ using System.Security.Claims;
 using System.Text;
 using GitQuest.Application.Authentication;
 using GitQuest.Application.Common.Interfaces;
-using GitQuest.Domain.Entities;
+using GitQuest.Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
@@ -11,14 +11,14 @@ using Microsoft.IdentityModel.Tokens;
 namespace GitQuest.Infrastructure.Authentication;
 
 public sealed class AuthService(
-    UserManager<User> userManager,
+    UserManager<ApplicationUser> userManager,
     IOptions<JwtOptions> jwtOptions) : IAuthService
 {
     private readonly JwtOptions _jwtOptions = jwtOptions.Value;
 
     public async Task<AuthResult> RegisterAsync(RegisterDto request, CancellationToken cancellationToken)
     {
-        var user = new User
+        var user = new ApplicationUser
         {
             Email = request.Email.Trim(),
             UserName = request.UserName.Trim()
@@ -46,7 +46,7 @@ public sealed class AuthService(
         return AuthResult.Success(await CreateAuthResponseAsync(user));
     }
 
-    private async Task<AuthResponseDto> CreateAuthResponseAsync(User user)
+    private async Task<AuthResponseDto> CreateAuthResponseAsync(ApplicationUser user)
     {
         var expiresAtUtc = DateTimeOffset.UtcNow.AddMinutes(_jwtOptions.ExpirationMinutes);
         var roles = await userManager.GetRolesAsync(user);

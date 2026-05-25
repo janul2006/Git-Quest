@@ -1,6 +1,6 @@
-using GitQuest.Domain.Entities;
 using GitQuest.Application.Common.Interfaces;
 using GitQuest.Infrastructure.Authentication;
+using GitQuest.Infrastructure.Identity;
 using GitQuest.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
@@ -25,13 +25,13 @@ public static class DependencyInjection
             options.UseNpgsql(connectionString));
 
         services
-            .AddIdentityCore<User>(options =>
+            .AddIdentityCore<ApplicationUser>(options =>
             {
                 options.User.RequireUniqueEmail = true;
                 options.Password.RequiredLength = 8;
                 options.Password.RequireNonAlphanumeric = false;
             })
-            .AddRoles<Role>()
+            .AddRoles<ApplicationRole>()
             .AddEntityFrameworkStores<ApplicationDbContext>();
 
         var jwtOptions = new JwtOptions
