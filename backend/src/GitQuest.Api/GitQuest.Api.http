@@ -1,0 +1,5 @@
+@GitQuest.Api_HostAddress = http://localhost:5104
+
+GET {{GitQuest.Api_HostAddress}}/health
+
+###
