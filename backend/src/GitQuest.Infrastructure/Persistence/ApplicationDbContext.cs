@@ -81,4 +81,11 @@ public sealed class ApplicationDbContext(
             dependencies.Add(edge);
         }
     }
+
+    protected override void OnModelCreating(ModelBuilder builder)
+    {
+        base.OnModelCreating(builder);
+
+        builder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
+    }
 }

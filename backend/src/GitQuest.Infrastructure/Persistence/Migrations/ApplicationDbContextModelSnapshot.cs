@@ -22,6 +22,176 @@ namespace GitQuest.Infrastructure.Persistence.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("GitQuest.Domain.Entities.SkillDependency", b =>
+                {
+                    b.Property<Guid>("ParentSkillId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ChildSkillId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("ParentSkillId", "ChildSkillId");
+
+                    b.HasIndex("ChildSkillId");
+
+                    b.HasIndex("ParentSkillId");
+
+                    b.ToTable("SkillDependencies", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_SkillDependencies_NoSelfDependency", "\"ParentSkillId\" <> \"ChildSkillId\"");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            ParentSkillId = new Guid("0a8f9a42-f91f-40f3-9028-73d8381e19d5"),
+                            ChildSkillId = new Guid("dc69f5b9-c05d-40bb-8494-3436b79fbb17")
+                        },
+                        new
+                        {
+                            ParentSkillId = new Guid("dc69f5b9-c05d-40bb-8494-3436b79fbb17"),
+                            ChildSkillId = new Guid("5ba7d7f4-0e10-4396-b761-750f635450af")
+                        },
+                        new
+                        {
+                            ParentSkillId = new Guid("5ba7d7f4-0e10-4396-b761-750f635450af"),
+                            ChildSkillId = new Guid("3ae1153d-f178-4185-b8dd-f1499dbabcca")
+                        });
+                });
+
+            modelBuilder.Entity("GitQuest.Domain.Entities.SkillNode", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<int>("XpReward")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Category");
+
+                    b.HasIndex("IsActive");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("SkillNodes", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("0a8f9a42-f91f-40f3-9028-73d8381e19d5"),
+                            Category = "Git",
+                            Description = "Understand repositories, commits, and working tree status.",
+                            IsActive = true,
+                            Name = "Git Basics",
+                            XpReward = 50
+                        },
+                        new
+                        {
+                            Id = new Guid("dc69f5b9-c05d-40bb-8494-3436b79fbb17"),
+                            Category = "Git",
+                            Description = "Create and switch branches for isolated work.",
+                            IsActive = true,
+                            Name = "Branching",
+                            XpReward = 75
+                        },
+                        new
+                        {
+                            Id = new Guid("5ba7d7f4-0e10-4396-b761-750f635450af"),
+                            Category = "Collaboration",
+                            Description = "Open pull requests and prepare changes for review.",
+                            IsActive = true,
+                            Name = "Pull Requests",
+                            XpReward = 100
+                        },
+                        new
+                        {
+                            Id = new Guid("3ae1153d-f178-4185-b8dd-f1499dbabcca"),
+                            Category = "Collaboration",
+                            Description = "Review changes and respond to feedback.",
+                            IsActive = true,
+                            Name = "Code Review",
+                            XpReward = 125
+                        });
+                });
+
+            modelBuilder.Entity("GitQuest.Domain.Entities.UserSkillProgress", b =>
+                {
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("SkillId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("IsUnlocked")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTimeOffset?>("UnlockedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("UserId", "SkillId");
+
+                    b.HasIndex("IsUnlocked");
+
+                    b.HasIndex("SkillId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("UserSkillProgress", (string)null);
+                });
+
+            modelBuilder.Entity("GitQuest.Domain.Entities.XpLog", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Amount")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Source")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedAt");
+
+                    b.HasIndex("Source");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("XpLogs", (string)null);
+                });
+
             modelBuilder.Entity("GitQuest.Infrastructure.Identity.ApplicationRole", b =>
                 {
                     b.Property<Guid>("Id")
@@ -217,6 +387,51 @@ namespace GitQuest.Infrastructure.Persistence.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("GitQuest.Domain.Entities.SkillDependency", b =>
+                {
+                    b.HasOne("GitQuest.Domain.Entities.SkillNode", "ChildSkill")
+                        .WithMany("Prerequisites")
+                        .HasForeignKey("ChildSkillId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("GitQuest.Domain.Entities.SkillNode", "ParentSkill")
+                        .WithMany("Unlocks")
+                        .HasForeignKey("ParentSkillId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("ChildSkill");
+
+                    b.Navigation("ParentSkill");
+                });
+
+            modelBuilder.Entity("GitQuest.Domain.Entities.UserSkillProgress", b =>
+                {
+                    b.HasOne("GitQuest.Domain.Entities.SkillNode", "Skill")
+                        .WithMany("UserProgress")
+                        .HasForeignKey("SkillId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("GitQuest.Infrastructure.Identity.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Skill");
+                });
+
+            modelBuilder.Entity("GitQuest.Domain.Entities.XpLog", b =>
+                {
+                    b.HasOne("GitQuest.Infrastructure.Identity.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
                 {
                     b.HasOne("GitQuest.Infrastructure.Identity.ApplicationRole", null)
@@ -266,6 +481,15 @@ namespace GitQuest.Infrastructure.Persistence.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("GitQuest.Domain.Entities.SkillNode", b =>
+                {
+                    b.Navigation("Prerequisites");
+
+                    b.Navigation("Unlocks");
+
+                    b.Navigation("UserProgress");
                 });
 #pragma warning restore 612, 618
         }
