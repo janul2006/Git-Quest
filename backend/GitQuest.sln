@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GitQuest.Domain", "src\GitQ
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GitQuest.Infrastructure", "src\GitQuest.Infrastructure\GitQuest.Infrastructure.csproj", "{53B1FAAB-B4CB-4AB4-8F8C-FC546AD091EF}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GitQuest.Application.Tests", "..\tests\GitQuest.Application.Tests\GitQuest.Application.Tests.csproj", "{3EEE8F24-305B-4FFA-BFC8-8F01CE181D8C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -71,6 +73,18 @@ Global
 		{53B1FAAB-B4CB-4AB4-8F8C-FC546AD091EF}.Release|x64.Build.0 = Release|Any CPU
 		{53B1FAAB-B4CB-4AB4-8F8C-FC546AD091EF}.Release|x86.ActiveCfg = Release|Any CPU
 		{53B1FAAB-B4CB-4AB4-8F8C-FC546AD091EF}.Release|x86.Build.0 = Release|Any CPU
+		{3EEE8F24-305B-4FFA-BFC8-8F01CE181D8C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3EEE8F24-305B-4FFA-BFC8-8F01CE181D8C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3EEE8F24-305B-4FFA-BFC8-8F01CE181D8C}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{3EEE8F24-305B-4FFA-BFC8-8F01CE181D8C}.Debug|x64.Build.0 = Debug|Any CPU
+		{3EEE8F24-305B-4FFA-BFC8-8F01CE181D8C}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{3EEE8F24-305B-4FFA-BFC8-8F01CE181D8C}.Debug|x86.Build.0 = Debug|Any CPU
+		{3EEE8F24-305B-4FFA-BFC8-8F01CE181D8C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3EEE8F24-305B-4FFA-BFC8-8F01CE181D8C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3EEE8F24-305B-4FFA-BFC8-8F01CE181D8C}.Release|x64.ActiveCfg = Release|Any CPU
+		{3EEE8F24-305B-4FFA-BFC8-8F01CE181D8C}.Release|x64.Build.0 = Release|Any CPU
+		{3EEE8F24-305B-4FFA-BFC8-8F01CE181D8C}.Release|x86.ActiveCfg = Release|Any CPU
+		{3EEE8F24-305B-4FFA-BFC8-8F01CE181D8C}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
