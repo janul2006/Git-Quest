@@ -1,4 +1,5 @@
 using GitQuest.Application.Skills.Validation;
+using GitQuest.Application.Common.Interfaces;
 using GitQuest.Domain.Entities;
 using GitQuest.Infrastructure.Identity;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
@@ -11,6 +12,7 @@ public sealed class ApplicationDbContext(
     DbContextOptions<ApplicationDbContext> options,
     ISkillGraphValidator skillGraphValidator)
     : IdentityDbContext<ApplicationUser, ApplicationRole, Guid>(options)
+    , IApplicationDbContext
 {
     public DbSet<SkillNode> SkillNodes => Set<SkillNode>();
 
