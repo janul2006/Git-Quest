@@ -1,4 +1,5 @@
 using AutoMapper;
+using GitQuest.Application.Progress.Dtos;
 using GitQuest.Application.Skills.Dtos;
 using GitQuest.Domain.Entities;
 
@@ -14,5 +15,7 @@ public sealed class SkillMappingProfile : Profile
                 options => options.MapFrom(skill => skill.Prerequisites
                     .Select(dependency => dependency.ParentSkillId)
                     .ToArray()));
+
+        CreateMap<UserSkillProgress, UserSkillProgressDto>();
     }
 }
